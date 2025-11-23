@@ -59,7 +59,6 @@ We help you download at the fastest possible speed without having to wait for ea
 
 ⭐ The default download folder path is the Windows ‘Download’ folder.
 
-_Your life is short. Don't wait any longer._
 
 <br/>
 <br/>
