@@ -123,8 +123,11 @@ def download(worker, payload={'dl_no_ssl': 'on', 'dlinline': 'on'}, downloaded_s
         else:
             logging.debug('Parsed direct link.')
             old_url = url
-            urlx = html.xpath('/html/body/div[4]/div[2]/a')[0].get('href')
-            logging.debug('Parsed urlx Check: '+str(urlx))
+            urlx = str(html.xpath('/html/body/div[4]/div[2]/a')[0].get('href'))
+            logging.debug('Parsed urlx Check: '+urlx)
+            if not (urlx.startswith('http://') or urlx.startswith('https://')):
+                logging.debug('Invalid non-absolute URL: '+urlx)
+                continue
             headers_opt['Referer'] = old_url
             headers_opt['Range'] = f'bytes={downloaded_size}-'
 
